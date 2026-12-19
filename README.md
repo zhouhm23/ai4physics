@@ -7,7 +7,7 @@
 | 题号 | 证明 | 主要结论与范围 |
 |---|---|---|
 | 1 | [Blasius 壁面剪切](problems/blasius-wall-shear/APPROACHES.md) | 给出宽度为 $10^{-1024}$ 的严格区间，附[小数部分](problems/blasius-wall-shear/digits.txt)。 |
-| 2 | [平行 Blasius 流的时间稳定性](problems/blasius-stability/APPROACHES.md) | 位移厚度临界雷诺数满足 $17.4\le R_{\delta,c}<519.060117451779$。宽度为 $6\times10^{-12}$ 的中性点区间只适用于指定波数和局部分支。 |
+| 2 | [平行 Blasius 流的时间稳定性](problems/blasius-stability/APPROACHES.md) | 位移厚度临界雷诺数满足 $33.5\le R_{\delta,c}<519.060117451779$。宽度为 $6\times10^{-12}$ 的中性点区间只适用于指定波数和局部分支。 |
 | 3 | [圆柱外域的周期涡街](problems/cylinder-wake/APPROACHES.md) | 非稳态光滑周期解必须具有无限多个时间谐波。$Re=100$ 的轨道存在性和 Strouhal 数仍待证明。 |
 | 4 | [注入与抽吸剪切流](problems/injection-dissipation/APPROACHES.md) | 当 $Re\ge10^4$ 且注入角在 0° 至 2° 之间时，耗散率小于 0.02311。未验证数值最优值。 |
 | 5 | [滑移壁 Kolmogorov 流](problems/background-dissipation/APPROACHES.md) | $Re\ge10^6$ 时有 $\beta<\pi^2/\sqrt{216}-0.14/Re$。改进针对有限雷诺数，极限上界不变。 |
@@ -27,7 +27,7 @@ if ($LASTEXITCODE -ne 0) { throw "依赖安装失败" }
 
 $checks = [ordered]@{
     'blasius-wall-shear'     = @('residual.py', 'verify.py')
-    'blasius-stability'      = @('energy.py', 'verify.py', 'neutral.py')
+    'blasius-stability'      = @('energy.py', 'skew.py', 'verify.py', 'neutral.py')
     'injection-dissipation'  = @('verify.py')
     'background-dissipation' = @('verify.py')
     'solitary-height'        = @('verify.py')
@@ -48,7 +48,7 @@ foreach ($topic in $checks.Keys) {
 }
 ```
 
-第 1 题由 `residual.py` 核验全部 1024 位，另用 `verify.py` 交叉检查前 100 位。第 2 题中，`energy.py` 检查下界，`verify.py` 检查不稳定点，`neutral.py` 检查中性点及穿越方向。
+第 1 题由 `residual.py` 核验全部 1024 位，另用 `verify.py` 交叉检查前 100 位。第 2 题中，`energy.py` 检查初步下界，[skew.py](problems/blasius-stability/skew.md) 将下界提高至 33.5，`verify.py` 检查不稳定点，`neutral.py` 检查中性点及穿越方向。
 
 ## 核验范围
 
