@@ -4,9 +4,9 @@
 
 取 $2f'''+ff''=0,\ f(0)=f'(0)=0,\ f'(\infty)=1$，$U=f'$，以此自相似坐标下的长度和外流速度为单位。令 $\delta=\int_0^\infty(1-U)\,dx$，对应位移厚度雷诺数为 $R_\delta=R\delta$。对实波数 $a>0$，考虑沿流向和时间依赖为 $\exp(ia(X-ct))$ 的二维法向速度。定义 $R_{\delta,c}$ 为存在 $\Im c>0$ 的有限能量衰减本征模（含速度梯度平方可积）时 $R_\delta$ 的下确界。则
 $$
- 33.5\le R_{\delta,c}<519.060117451779.
+ 33.5\le R_{\delta,c}<519.0601174517762319.
 $$
-先证明一个严格不稳定点，再由下文的中性点收紧上界，并未定位全局中性曲线最低点。下界只用能量估计。结论针对平行流时间谱，不涉及空间增长或非平行边界层。
+先证明一个严格不稳定点，再由固定波数中性点和[局部最低点证明](minimum.md)逐步收紧上界，并未定位全局中性曲线最低点。下界只用能量估计。结论针对平行流时间谱，不涉及空间增长或非平行边界层。
 
 取
 $$
@@ -138,4 +138,4 @@ $$
 
 ## 文献比较与限制
 
-Jan-Rainer Lahmann 与 Michael Plum，A computer-assisted instability proof for the Orr-Sommerfeld equation with Blasius profile，2004，DOI 10.1002/zamm.200310093，第 5 节表 3 前说明其 $R=426.59$ 一行未严格核实式 (4.15)。该文的长度单位是此处的 $\sqrt2$ 倍。这里给出的不稳定点按该文单位为 $426.584800$，数值更低，并包含远场误差证明。本结论没有排除更低雷诺数存在其他不稳定分支，不主张已确立全球优先权。证明只依赖 energy.py、skew.py、verify.py、neutral.py 及相邻目录的壁面剪切证明。
+Jan-Rainer Lahmann 与 Michael Plum，A computer-assisted instability proof for the Orr-Sommerfeld equation with Blasius profile，2004，DOI 10.1002/zamm.200310093，第 5 节表 3 前说明其 $R=426.59$ 一行未严格核实式 (4.15)。该文的长度单位是此处的 $\sqrt2$ 倍。这里给出的不稳定点按该文单位为 $426.584800$，数值更低，并包含远场误差证明。本结论没有排除更低雷诺数存在其他不稳定分支，不主张已确立全球优先权。证明只依赖 energy.py、skew.py、verify.py、neutral.py、minimum.py 及相邻目录的壁面剪切证明。
