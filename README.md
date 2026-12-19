@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | [Blasius 壁面剪切](problems/blasius-wall-shear/APPROACHES.md) | 给出宽度为 $10^{-1024}$ 的严格区间，附[小数部分](problems/blasius-wall-shear/digits.txt)。 |
 | 2 | [平行 Blasius 流的时间稳定性](problems/blasius-stability/APPROACHES.md) | 位移厚度临界雷诺数满足 $33.5\le R_{\delta,c}<519.060117451779$。宽度为 $6\times10^{-12}$ 的中性点区间只适用于指定波数和局部分支。 |
-| 3 | [圆柱外域的周期涡街](problems/cylinder-wake/APPROACHES.md) | 非稳态光滑周期解必须具有无限多个时间谐波。$Re=100$ 的轨道存在性和 Strouhal 数仍待证明。 |
+| 3 | [圆柱外域的周期涡街](problems/cylinder-wake/APPROACHES.md) | 非稳态光滑周期解必须具有无限多个时间谐波。另有 [Hopf 谱验证的充分条件](problems/cylinder-wake/hopf.md)，所需稳态分支和谱条件尚未核实。$Re=100$ 的轨道存在性和 Strouhal 数仍待证明。 |
 | 4 | [注入与抽吸剪切流](problems/injection-dissipation/APPROACHES.md) | 当 $Re\ge10^4$ 且注入角在 0° 至 2° 之间时，耗散率小于 0.02311。未验证数值最优值。 |
 | 5 | [滑移壁 Kolmogorov 流](problems/background-dissipation/APPROACHES.md) | $Re\ge10^6$ 时有 $\beta<\pi^2/\sqrt{216}-0.14/Re$。改进针对有限雷诺数，极限上界不变。 |
 | 6 | [孤立水波高度](problems/solitary-height/APPROACHES.md) | 标准波族中每个波满足 $H/h<0.894$。对波峰停滞的极限波有 $0.66273<H/h<0.88019912$，最大高度是否由停滞波取得仍未确定。 |
@@ -17,7 +17,7 @@
 
 ## 复算
 
-测试环境为 Python 3.11.5 和 python-flint 0.9.0。第 1、2 题需要 python-flint。第 3 题为解析证明。其余五题的脚本只用 Python 标准库。
+测试环境为 Python 3.11.5 和 python-flint 0.9.0。第 1、2 题需要 python-flint。第 3 题的必要条件为解析证明。可用 `python -I -B problems/cylinder-wake/hopf_cutoff.py --test` 单独检查谐波截断脚本的算术示例。其余五题的脚本只用 Python 标准库。
 
 在仓库根目录运行以下 PowerShell 命令。第 2 题读取第 1 题的数字文件，需保持两个目录的相对位置。请保留 Python 的断言检查。
 
