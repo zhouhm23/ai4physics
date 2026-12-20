@@ -50,7 +50,7 @@ foreach ($topic in $checks.Keys) {
 
 第 1 题由 `residual.py` 核验全部 1024 位，另用 `verify.py` 交叉检查前 100 位。第 2 题中，`energy.py` 检查初步下界，[compact.py](problems/blasius-stability/compact.md) 检查临界搜索区域的常数，[skew.py](problems/blasius-stability/skew.md) 将下界提高至 33.5，`verify.py` 检查不稳定点，`neutral.py` 检查中性点及穿越方向，minimum.py 检查局部最低值。
 
-第 3 题的[稳态数值实验与连续重建](problems/cylinder-wake/steady.md)还需要 NumPy、SciPy 及 python-flint。各网格命令和存档校验值见该文。另见 [Re=100 尾流快照和局部频率检验](problems/cylinder-wake/low.md)，其中的频率区间以局部邻近性为条件，尚未证明该邻域包含真解。
+第 3 题的[稳态数值实验与连续重建](problems/cylinder-wake/steady.md)还需要 NumPy、SciPy 及 python-flint。各网格命令和存档校验值见该文。[径向能量估计](problems/cylinder-wake/radial.md)给出重建场附近的非共振条件，适用于 $R\le48$。另见 [Re=100 尾流快照和局部频率检验](problems/cylinder-wake/low.md)，其中的频率区间以局部邻近性为条件，尚未证明该邻域包含真解。
 
 ## 核验范围
 

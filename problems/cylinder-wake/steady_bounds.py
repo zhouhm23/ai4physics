@@ -36,7 +36,7 @@ def hull(a):
 def ceil_milli(x):
     return int((1000*x).upper().ceil().unique_fmpz())
 
-def bound(x,t,data,Re,omega):
+def bound(x,t,data,Re,omega,visit=None):
     assert np.all(np.isfinite(data))
     assert np.all(data[:2,:,0,:]==0) and np.all(data[:,::2,:,[0,-1]]==0)
     x=list(map(arb,x))
@@ -80,6 +80,8 @@ def bound(x,t,data,Re,omega):
             speed=(abs(p).upper()**2+abs(q).upper()**2).sqrt()/r.lower()
             strain=(abs(pq-q).upper()**2+abs((qq-pp)/2+p).upper()**2).sqrt()/r.lower()**2
             spin=abs(pp+qq).upper()/(2*r.lower()**2)
+            if visit is not None:
+                visit(i,j,speed.upper(),strain.upper(),spin.upper())
             envelope=[max(a,ceil_milli(b)) for a,b in zip(envelope,[speed,strain,spin])]
             for l,tau in enumerate(taus):
                 cutoff[l]=max(cutoff[l],ceil_milli(tau*Re*speed**2/4+((strain/tau)**2+spin**2).sqrt()))
