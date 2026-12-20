@@ -8,7 +8,7 @@
 |---|---|---|
 | 1 | [Blasius 壁面剪切](problems/blasius-wall-shear/APPROACHES.md) | 给出宽度为 $10^{-1024}$ 的严格区间，附[小数部分](problems/blasius-wall-shear/digits.txt)。 |
 | 2 | [平行 Blasius 流的时间稳定性](problems/blasius-stability/APPROACHES.md) | 位移厚度临界雷诺数满足 $33.5<R_{\delta,c}<519.0601174517762319$。[指定分支的局部最低值](problems/blasius-stability/minimum.md) 区间宽度为 $2\times10^{-16}$，全局最小性未证。 |
-| 3 | [圆柱外域的周期涡街](problems/cylinder-wake/APPROACHES.md) | 非稳态光滑周期解必须具有无限多个时间谐波。另有 [Hopf 谱验证的充分条件](problems/cylinder-wake/hopf.md)，所需稳态分支和谱条件尚未核实。[平均尾流和高时间谐波估计](problems/cylinder-wake/periodic.md) 依赖尚未验证的低模输入。$Re=100$ 的轨道存在性和 Strouhal 数仍待证明。 |
+| 3 | [圆柱外域的周期涡街](problems/cylinder-wake/APPROACHES.md) | 非稳态光滑周期解必须具有无限多个时间谐波。另有 [Hopf 谱验证的充分条件](problems/cylinder-wake/hopf.md)，[稳态重建与离散谱](problems/cylinder-wake/steady.md) 给出分岔候选点，所需真实稳态分支和谱条件尚未核实。[平均尾流和高时间谐波估计](problems/cylinder-wake/periodic.md) 依赖尚未验证的低模输入。$Re=100$ 的轨道存在性和 Strouhal 数仍待证明。 |
 | 4 | [注入与抽吸剪切流](problems/injection-dissipation/APPROACHES.md) | 当 $Re\ge10^4$ 且注入角在 0° 至 2° 之间时，耗散率小于 0.02311。未验证数值最优值。 |
 | 5 | [滑移壁 Kolmogorov 流](problems/background-dissipation/APPROACHES.md) | $Re\ge10^6$ 时有 $\beta<\pi^2/\sqrt{216}-0.14/Re$。改进针对有限雷诺数，极限上界不变。 |
 | 6 | [孤立水波高度](problems/solitary-height/APPROACHES.md) | 标准波族中每个波满足 $H/h<0.894$。对波峰停滞的极限波有 $0.66273<H/h<0.88019912$，最大高度是否由停滞波取得仍未确定。 |
@@ -49,6 +49,8 @@ foreach ($topic in $checks.Keys) {
 ```
 
 第 1 题由 `residual.py` 核验全部 1024 位，另用 `verify.py` 交叉检查前 100 位。第 2 题中，`energy.py` 检查初步下界，[compact.py](problems/blasius-stability/compact.md) 检查临界搜索区域的常数，[skew.py](problems/blasius-stability/skew.md) 将下界提高至 33.5，`verify.py` 检查不稳定点，`neutral.py` 检查中性点及穿越方向，minimum.py 检查局部最低值。
+
+第 3 题的[稳态数值实验与连续重建](problems/cylinder-wake/steady.md)还需要 NumPy、SciPy 及 python-flint。各网格命令和存档校验值见该文。
 
 ## 核验范围
 
