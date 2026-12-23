@@ -143,3 +143,5 @@ $$
 - Q. Chen, D. Wei, Z. Zhang, Linear stability of pipe Poiseuille flow at high Reynolds number regime, https://arxiv.org/abs/1910.14245 ，定理 1.1 要求轴向周期与黏度满足 $(L_z+1)/R\le c_0<1$。本证明允许任意实轴向波数，包括 $0<a\le1$，这时相应波长 $2\pi R/a$ 超出该定理的周期条件。
 
 脚本 python -I -B verify.py 验证截面多项式和数值常数。其余为解析论证。本结果只覆盖所列区域。未证明任意 $R,k,n$ 的线性稳定，亦未处理非线性转捩。
+
+非轴对称扰动的能量商至少为 78，见 [energy.md](energy.md)。该阈值不覆盖轴对称模态，并且在本文已经适用的参数范围内，所给出的衰减率弱于上面的谱估计。

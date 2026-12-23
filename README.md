@@ -12,7 +12,7 @@
 | 4 | [注入与抽吸剪切流](problems/injection-dissipation/APPROACHES.md) | 当 $Re\ge10^4$ 且注入角在 0° 至 2° 之间时，耗散率小于 0.02244。未验证数值最优值。 |
 | 5 | [滑移壁 Kolmogorov 流](problems/background-dissipation/APPROACHES.md) | $Re\ge10^6$ 时有 $\beta<\pi^2/\sqrt{216}-0.14/Re$。改进针对有限雷诺数，极限上界不变。 |
 | 6 | [孤立水波高度](problems/solitary-height/APPROACHES.md) | 标准波族中每个波满足 $H/h<0.894$。对波峰停滞的极限波有 $0.66273<H/h<0.88019912$，最大高度是否由停滞波取得仍未确定。 |
-| 7 | [圆管 Poiseuille 流](problems/pipe-stability/APPROACHES.md) | 给出非轴对称正规模的显式稳定区，尚未覆盖全部参数。 |
+| 7 | [圆管 Poiseuille 流](problems/pipe-stability/APPROACHES.md) | 给出非轴对称正规模的显式稳定区。非轴对称扰动的能量商至少为 78，见[能量阈值](problems/pipe-stability/energy.md)。轴对称扰动未包含在该阈值内。 |
 | 8 | [定常体力驱动湍流](problems/turbulent-dissipation/APPROACHES.md) | 对三维周期盒内的 ABC 体力，取 $L=1/k_f$ 时，$\beta<0.31193+1.002/Re$。该长度为角波数的倒数。 |
 
 ## 复算
