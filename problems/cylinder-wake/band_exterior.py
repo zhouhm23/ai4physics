@@ -30,11 +30,10 @@ def jets(file):
 def check(x):
     if not x: raise ArithmeticError('box check')
 
-def boxes(file):
+def boxes(file, start=53):
     x,t,data=jets(file)
     check(x[0]==0 and t[0]==0 and all(a<b for grid in (x,t) for a,b in zip(grid,grid[1:])))
     check(x[-1].exp()<41)
-    start=(len(x)-1)*2//3
     length=x[-1]-x[start]
     jet=np.vectorize(lambda z:B(float(z)),otypes=[object])(data)
     for i in range(len(x)-1):
