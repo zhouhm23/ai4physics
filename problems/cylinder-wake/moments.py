@@ -33,7 +33,7 @@ from itertools import product
 
 blocks=[(24,36,14),(59,71,14),(57,73,18)]
 
-def coefficients(x,t,data):
+def coefficients(x,t,data,feedback=None):
     out={}
     def add(key,value):
         out[key]=out.get(key,0)+value
@@ -66,6 +66,12 @@ def coefficients(x,t,data):
                     e,f,g,h=tests[s][1][it]
                     V[s]=(a*f,b*e,(b-a)*f,a*g+(2*b-c)*e,c*f+a*h,(d-2*c)*e+(b-2*a)*g)
                 for s,(A,C,l,k,u,v) in V.items():
+                    if feedback is not None:
+                        def plus(key,y):
+                            feedback[key]=feedback.get(key,R(0))+y
+                        plus((s,0),-w*inv*(A*u+C*v))
+                        for n in range(1,9):
+                            plus((s,n),w*inv**2*(4*l*l+k*k)*(abs(q[n])**2+abs(p[n])**2))
                     for n in range(17):
                         add(('F',s,n),-w*inv*(diag[n+16]*l-mix[n+16]*k))
                     for n in range(9):

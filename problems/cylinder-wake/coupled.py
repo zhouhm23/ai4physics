@@ -67,6 +67,8 @@ def finite(data):
     check(all(a+8*r<R('3e-9') for a in tail))
     check(R(8)*R('.00017')+R('1.5')*(R('.00452')+R('.00198'))<R('.014'))
 
+    return x,w,A,J,f
+
 def bounds():
     r,E,delta=R('1e-10'),R('1e-11'),R(2)**-80
     C=50/(4*R.pi()**2)
