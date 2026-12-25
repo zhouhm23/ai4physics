@@ -164,6 +164,10 @@ class Weak:
                 r0[0]-=self.inlet[1]
             out[i::2]+=(X.T@(h0*self.robin).T+T.T@(r0*self.robin).T).T
         return out
+
+    def border(self,n,w):
+        return None
+
     def jac(self,w,a):
         H=self.H
         px,pt,lap=self.fields(a,True)
@@ -190,6 +194,11 @@ class Weak:
             m=1j*n*self.lin[n%2][1]
             f=m@a[n]
             J=ops[0][n%2]+w*m
+            border=self.border(n,w)
+            if border is not None:
+                column,deriv=border
+                f+=deriv*a[n,-1]
+                J+=csr_matrix(column[:,None])@csr_matrix(([1.],([0],[self.size-1])),shape=(1,self.size))
             freq.append(f)
             lu.append(splu(J.tocsc()))
         def inv(b):
