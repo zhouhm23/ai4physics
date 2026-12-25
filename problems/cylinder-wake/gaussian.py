@@ -2,7 +2,7 @@
 from far import B, check, verify, constants
 
 
-def refine(k=37):
+def refine(k=37, dipoles=False):
     X=B(2)**k
     M=B('2.05e-4')
     J=B('.0095')
@@ -41,11 +41,15 @@ def refine(k=37):
     g=22/X.sqrt()
     j=w*w
     check((j*120*X**B('-.75')/B(2).sqrt()).sqrt()<g)
+    # Optional nonzero force harmonics, see lift.md
+    D2=B('3.2e-8') if dipoles else B(0)
+    D4=B('1e-11') if dipoles else B(0)
+    oscill=O+D4
     # Mixed terms, including the vertical factors
     cross=2*w*M
     second=h*J+t*M
-    quad=M**2+(V+O)**2
-    low=M**B('1.6')*J**B('.4')+(V+O)*(L**B('.4')*V**B('.6')+O)
+    quad=M**2+(V+oscill)**2
+    low=M**B('1.6')*J**B('.4')+(V+oscill)*(L**B('.4')*V**B('.6')+O+D2**B('.4')*D4**B('.6'))
     N=B('4e-5')
     dcross=2*(sup*N+25*X**B('-.625')*M)
     mcross=(cross*dcross/B(2).sqrt()).sqrt()
@@ -58,8 +62,8 @@ def refine(k=37):
     check(m<M and vert<J and grad<N)
     check(dm<M*B('.6') and dj<J*B('.6') and 2*grad<N*B('.6'))
     print("R=2^",k+2,"relative images, differences and gradient image",*[round(float(y),5) for y in [m/M,vert/J,dm/M,dj/J,grad/N]])
-    wave=200*(2*(sup+M)*O+(V+O)**2)+800*18*B('6.1e-10')*O
-    extra=3*V*(M+O)+(B('1.5')*O)**2+2*B('1e-8')*L
+    wave=200*(2*(sup*(O+D2)+M*oscill)+(V+oscill)**2)+800*18*B('6.1e-10')*O
+    extra=3*V*(M+oscill)+(B('1.5')*oscill)**2+2*B('1e-8')*L
     check(B('.71')*E+24*extra<E and B('.05')*E+48*extra<B('.6')*E)
     check(2*wave<B('.6')*O)
 if __name__=="__main__":
