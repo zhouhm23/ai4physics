@@ -10,7 +10,8 @@ def samples(x):
 def export(source,target):
     f=np.load(source)
     N,M,R,H,q,stretch=f['params']
-    if (N,M,R,H,q,stretch)!=(72,40,24,6,4,8):raise ValueError()
+    if (N,M,H,q,stretch)!=(72,40,6,4,8) or R not in (24,36):raise ValueError()
+    cut=slice(22,69) if R==24 else slice(16,56)
     g=Weak(N,M,R,H,q,stretch)
     x,t=g.xg,g.tg
     jets=[]
@@ -24,7 +25,7 @@ def export(source,target):
         y[:,n%2,:,0]=0
         jets.append(y.real)
         if n:jets.append(y.imag)
-    np.savez_compressed(target,x=x[22:69],t=t[:15],jets=np.array(jets)[:,:,:,22:69,:15])
+    np.savez_compressed(target,x=x[cut],t=t[:15],jets=np.array(jets)[:,:,:,cut,:15])
 
 
 if __name__=="__main__":

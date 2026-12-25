@@ -1,0 +1,82 @@
+"""Velocity gap of the two matched centers, with time translation."""
+from probe_bound import B, Z, I, arb_mat, np, check, modes, square
+
+rule=[B.legendre_p_root(4,j,weight=True) for j in range(4)]
+
+
+def matrices(x,y,a,b):
+    h=y-x
+    rows=[]
+    for r,_ in rule:
+        z=(a+(1+r)*(b-a)/2-x)/h
+        v=1-z
+        rows.append(([v*v*(1+2*z),z*v*v*h,z*z*(1+2*v),-z*z*v*h],
+                     [-6*z*v/h,v*(1-3*z),6*z*v/h,z*(3*z-2)]))
+    return [arb_mat([row[j] for row in rows]) for j in (0,1)]
+
+
+def values(data,i,j,A,D,C,F):
+    p,q=[],[]
+    for f in data:
+        mat=arb_mat([[B(float(f[k%2,l%2,i+k//2,j+l//2])) for l in range(4)] for k in range(4)])
+        p.append((D*mat*C.transpose()).entries())
+        q.append((A*mat*F.transpose()).entries())
+    return zip(*p),zip(*q)
+
+
+def gap():
+    with np.load("probe.npz") as a,np.load("outer_probe.npz") as b:
+        check(np.array_equal(a["t"],b["t"]))
+        X,Y=a["x"],b["x"]
+        data=[a["jets"],b["jets"]]
+        t=list(map(B,map(float,a["t"])))
+    check(Y[0]<X[0]<X[-1]<Y[-1])
+    check(np.all(np.diff(X)>0) and np.all(np.diff(Y)>0))
+    check(t[0]==0 and all(l<r for l,r in zip(t,t[1:])))
+    for d,x in zip(data,[X,Y]):
+        check(d.shape==(13,2,2,len(x),len(t)))
+        for k,f in enumerate(d):
+            check(not f[:,((k+1)//2)%2,:,0].any())
+    grid=np.unique(np.r_[X,Y[(Y>X[0])&(Y<X[-1])]])
+    mean=B(0)
+    base=B(0)
+    c=[Z(0) for n in range(7)]
+    for left,right in zip(grid,grid[1:]):
+        a,b=B(float(left)),B(float(right))
+        pairs=[]
+        for x in (X,Y):
+            i=np.searchsorted(x,left,side="right")-1
+            check(x[i]<=left<right<=x[i+1])
+            pairs.append((i,matrices(B(float(x[i])),B(float(x[i+1])),a,b)))
+        for j,(l,r) in enumerate(zip(t,t[1:])):
+            C,F=matrices(l,r,l,r)
+            d,e=[values(z,i,j,*pair,C,F) for z,(i,pair) in zip(data,pairs)]
+            for _,wx in rule:
+                for _,wt in rule:
+                    weight=(b-a)*(r-l)*wx*wt/2
+                    for u,v in zip(d,e):
+                        p=modes(next(u))
+                        q=modes(next(v))
+                        mean+=weight*square(p[0]-q[0])
+                        for n in range(1,7):
+                            base+=2*weight*(square(p[n])+square(q[n]))
+                            c[n]+=2*weight*p[n].conjugate()*q[n]
+    size=16384
+    step=2*B.pi()/size
+    def energy(k):
+        z=(I*k*step).exp()
+        f=c[6]
+        for a in c[5::-1]:
+            f=f*z+a
+        return mean+base-2*f.real
+    vals=[energy(k) for k in range(size)]
+    bound=2*sum(n*n*abs(a) for n,a in enumerate(c))
+    lo=min(y.lower() for y in vals)-bound*step**2/8
+    hi=min(y.upper() for y in vals)
+    check(B('.19438385')<mean.sqrt()<B('.19438387'))
+    check(lo.sqrt()>B('.2198009') and hi.sqrt()<B('.2198024'))
+    print("Mean gap and phase-minimized gap bounds",mean.sqrt(),lo.sqrt(),hi.sqrt())
+
+
+if __name__=="__main__":
+    gap()
