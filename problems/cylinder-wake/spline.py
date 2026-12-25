@@ -37,13 +37,7 @@ class Weak:
         self.tg=g-.68*np.sin(g)
         if nested:
             self.tg[1::2]=(self.tg[:-1:2]+self.tg[2::2])/2
-        self.xg=np.linspace(0,np.log(R),N+1)
-        alpha=stretch/100
-        target=np.linspace(0,np.log(R)+alpha*(R-1),N+1)
-        for _ in range(8):
-            self.xg-=(self.xg+alpha*np.expm1(self.xg)-target)/(1+alpha*np.exp(self.xg))
-        if nested:
-            self.xg[1::2]=(self.xg[:-1:2]+self.xg[2::2])/2
+        self.xg=self.radial_grid(N,R,stretch,nested)
         x,wx,A=basis(self.xg,q)
         t,wt,B=basis(self.tg,q)
         self.x,self.t=x,t
@@ -82,6 +76,17 @@ class Weak:
             D=T.T@diags(self.ew)@(XT-T)-X.T@diags(self.ew)@(TT+X)
             self.lin.append((.02*(L.T@diags(self.wt)@l+D)+X.T@diags(self.robin)@X+T.T@diags(self.robin)@T,
                              P.T@diags(self.mass)@p+Q.T@diags(self.mass)@q))
+
+    @staticmethod
+    def radial_grid(N,R,stretch,nested=False):
+        xg=np.linspace(0,np.log(R),N+1)
+        alpha=stretch/100
+        target=np.linspace(0,np.log(R)+alpha*(R-1),N+1)
+        for _ in range(8):
+            xg-=(xg+alpha*np.expm1(xg)-target)/(1+alpha*np.exp(xg))
+        if nested:
+            xg[1::2]=(xg[:-1:2]+xg[2::2])/2
+        return xg
 
     def fields(self,a,base=False):
         result=[np.empty((len(a),len(self.mass)),complex) for _ in range(3)]

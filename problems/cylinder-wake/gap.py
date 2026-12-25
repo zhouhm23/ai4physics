@@ -24,20 +24,21 @@ def values(data,i,j,A,D,C,F):
     return zip(*p),zip(*q)
 
 
-def gap():
-    with np.load("probe.npz") as a,np.load("outer_probe.npz") as b:
+def compare(first,second,window):
+    with np.load(first) as a,np.load(second) as b:
         check(np.array_equal(a["t"],b["t"]))
         X,Y=a["x"],b["x"]
         data=[a["jets"],b["jets"]]
         t=list(map(B,map(float,a["t"])))
-    check(Y[0]<X[0]<X[-1]<Y[-1])
+    start,stop=window
+    check(max(X[0],Y[0])<=start<stop<=min(X[-1],Y[-1]))
     check(np.all(np.diff(X)>0) and np.all(np.diff(Y)>0))
     check(t[0]==0 and all(l<r for l,r in zip(t,t[1:])))
     for d,x in zip(data,[X,Y]):
         check(d.shape==(13,2,2,len(x),len(t)))
         for k,f in enumerate(d):
             check(not f[:,((k+1)//2)%2,:,0].any())
-    grid=np.unique(np.r_[X,Y[(Y>X[0])&(Y<X[-1])]])
+    grid=np.unique(np.r_[start,stop,X[(X>start)&(X<stop)],Y[(Y>start)&(Y<stop)]])
     mean=B(0)
     base=B(0)
     c=[Z(0) for n in range(7)]
@@ -73,9 +74,16 @@ def gap():
     bound=2*sum(n*n*abs(a) for n,a in enumerate(c))
     lo=min(y.lower() for y in vals)-bound*step**2/8
     hi=min(y.upper() for y in vals)
-    check(B('.19438385')<mean.sqrt()<B('.19438387'))
-    check(lo.sqrt()>B('.2198009') and hi.sqrt()<B('.2198024'))
-    print("Mean gap and phase-minimized gap bounds",mean.sqrt(),lo.sqrt(),hi.sqrt())
+    return mean.sqrt(),lo.sqrt(),hi.sqrt()
+
+
+def gap():
+    with np.load("probe.npz") as a:
+        window=a["x"][[0,-1]]
+    mean,lo,hi=compare("probe.npz","outer_probe.npz",window)
+    check(B('.19438385')<mean<B('.19438387'))
+    check(lo>B('.2198009') and hi<B('.2198024'))
+    print("Mean gap and phase-minimized gap bounds",mean,lo,hi)
 
 
 if __name__=="__main__":
