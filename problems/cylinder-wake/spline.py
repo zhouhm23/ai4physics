@@ -249,6 +249,7 @@ class Weak:
             b,d=unpack(y)
             log("gmres",len(hist),hist[-1],np.linalg.norm(b),d)
             if err and hist[-1]>1e-3:raise ArithmeticError("GMRES")
+            del apply,inv,op
             a=a+b
             w+=d
         raise ArithmeticError("Newton")
