@@ -109,6 +109,7 @@ def certify():
                 den=((2*a).exp()*(1+2*(k//4)*(b-a)/3)).lower()
                 hs.append(point([m,*col[1:]],den,phases))
             H=max(hs)
+            check(H<6)
             vals.append((a,b,H))
             if i>=16:worst=max(worst,H)
         p=pivot([(a,b,h) for a,b,h in vals if a<x[16]])
