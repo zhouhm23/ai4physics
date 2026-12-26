@@ -9,7 +9,17 @@ def audit(source,target):
         x,t,w,a=f["x"],f["t"],f["w"].item(),f["a"]
     R=round(np.exp(x[-1]))
     N=len(x)-1
-    g=(Inner if R==24 else Grown)(N,40,R,6,4,8)
+    M=len(t)-1
+    if M==40:
+        cls=Inner if R==24 else Grown
+        end=15
+    elif M==54:
+        from angular import Small, Large
+        cls=Small if R==24 else Large
+        end=29
+    else:
+        raise ValueError("angular grid")
+    g=cls(N,M,R,6,4,8)
     if not (np.array_equal(x,g.xg) and np.array_equal(t,g.tg)):
         raise ValueError("grid")
     raw,_=independent(g,w,a[:,:-1])
@@ -47,8 +57,8 @@ def audit(source,target):
         raise ArithmeticError("residual")
     jets=[]
     for n,f in enumerate(a):
-        z=np.zeros((N+3,43),complex)
-        z[2:,1:-1]=f[:-1].reshape(N+1,41)
+        z=np.zeros((N+3,M+3),complex)
+        z[2:,1:-1]=f[:-1].reshape(N+1,M+1)
         if n%2:
             z[:,0]=z[:,1]
             z[:,-1]=z[:,-2]
@@ -56,7 +66,7 @@ def audit(source,target):
         y[:,n%2,:,0]=0
         jets.append(y.real)
         if n:jets.append(y.imag)
-    np.savez_compressed(target,x=x[22:69],t=t[:15],jets=np.array(jets)[:,:,:,22:69,:15])
+    np.savez_compressed(target,x=x[22:69],t=t[:end],jets=np.array(jets)[:,:,:,22:69,:end])
 
 
 if __name__=="__main__":

@@ -44,20 +44,23 @@ def verify(source,test):
         x=list(map(B,map(float,f["x"])))
         t=list(map(B,map(float,f["t"])))
         a=f["jets"]
-    check(len(x)==47 and len(t)==15 and t[0]==0 and t[-1]<1)
+    fine=len(t)==29
+    check(len(x)==47 and len(t) in (15,29) and t[0]==0 and t[-1]<1)
     check(x[0].exp()>3 and x[-1].exp()<23)
-    check(a.shape==(13,2,2,47,15) and abs(a).max()<100)
+    check(a.shape==(13,2,2,47,len(t)) and abs(a).max()<100)
     for k,v in enumerate(a):
         check(not v[:,((k+1)//2)%2,:,0].any())
-    for grid in (x,t):
-        check(all(B(".02")<r-l<B(".06") for l,r in zip(grid,grid[1:])))
+    check(all(B(".02")<r-l<B(".06") for l,r in zip(x,x[1:])))
+    check(all(B(".02")/(2 if fine else 1)<r-l<B(".06") for l,r in zip(t,t[1:])))
     b=np.load(test)
     check(b.shape==(43,26) and abs(b).max()<.0001)
     z=[[B(0) for j in range(31)] for i in range(49)]
     for i,row in enumerate(b,3):
         z[i][2:28]=list(map(B,map(float,row)))
         z[i][1]=z[i][2]/3
-    g=[u for l,r in zip(t,t[1:]) for u in (l,(l+r)/2)]+[t[-1]]
+    g=t if fine else [u for l,r in zip(t,t[1:]) for u in (l,(l+r)/2)]+[t[-1]]
+    check(g[2]==2*g[1])
+    split=1 if fine else 2
     def derivative(rows,grid,k=3):
         knots=[grid[0]]*k+grid+[grid[-1]]*k
         return [[k*(b-a)/(knots[i+k+1]-knots[i+1]) for a,b in zip(l,r)]
@@ -72,7 +75,7 @@ def verify(source,test):
     angular=[]
     for j in range(28):
         rt=[g[j]+(g[j+1]-g[j])*v for v in nodes]
-        angular.append((basis(g,j),jets(t[j//2+1]-t[j//2],j%2,2),
+        angular.append((basis(g,j),jets(t[j//split+1]-t[j//split],j%split,split),
                         [(v.sin(),v.cos()) for v in rt]))
     residual=energy=B(0)
     for i in range(46):
@@ -90,7 +93,7 @@ def verify(source,test):
             lx=op(3,0)+op(1,2)-2*(op(2,0)+op(0,2))
             p,q=[],[]
             for v in a:
-                d=arb_mat([[B(float(v[k%2,n%2,i+k//2,j//2+n//2])) for n in range(4)] for k in range(4)])
+                d=arb_mat([[B(float(v[k%2,n%2,i+k//2,j//split+n//2])) for n in range(4)] for k in range(4)])
                 p.append((D*d*C.transpose()).entries())
                 q.append((A*d*F.transpose()).entries())
             vals=zip(l.entries(),m.entries(),lt.entries(),lx.entries(),zip(*p),zip(*q))
@@ -110,11 +113,15 @@ def verify(source,test):
     check(remainder<B("1e-11"))
     residual+=B(0,"1e-11")
     energy+=B(0,"1e-11")
+    if fine:
+        check(abs(residual)<B("1.1e-11"))
+        print(source,residual,energy,quad)
+        return
     eta=B(".00051") if source=="probe.npz" else B(".00052")
     check(abs(residual)>eta*(energy.sqrt()+quad*eta))
     print(source,residual,energy,quad,eta)
 
 
 if __name__=="__main__":
-    for name in ("probe.npz","moment60.npz"):
+    for name in ("probe.npz","moment60.npz","angular60.npz"):
         verify(name,"floor.npy")

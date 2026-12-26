@@ -26,16 +26,18 @@ def values(data,i,j,A,D,C,F):
 
 def compare(first,second,window,refine=0):
     with np.load(first) as a,np.load(second) as b:
-        check(np.array_equal(a["t"],b["t"]))
+        angles=[a["t"],b["t"]]
+        check(angles[0][-1]==angles[1][-1])
         X,Y=a["x"],b["x"]
         data=[a["jets"],b["jets"]]
-        t=list(map(B,map(float,a["t"])))
+        t=np.unique(np.concatenate(angles))
     start,stop=window
     check(max(X[0],Y[0])<=start<stop<=min(X[-1],Y[-1]))
     check(np.all(np.diff(X)>0) and np.all(np.diff(Y)>0))
     check(t[0]==0 and all(l<r for l,r in zip(t,t[1:])))
-    for d,x in zip(data,[X,Y]):
-        check(d.shape==(13,2,2,len(x),len(t)))
+    for d,x,g in zip(data,[X,Y],angles):
+        check(g[0]==0 and np.all(np.diff(g)>0))
+        check(d.shape==(13,2,2,len(x),len(g)))
         for k,f in enumerate(d):
             check(not f[:,((k+1)//2)%2,:,0].any())
     grid=np.unique(np.r_[start,stop,X[(X>start)&(X<stop)],Y[(Y>start)&(Y<stop)]])
@@ -49,9 +51,15 @@ def compare(first,second,window,refine=0):
             i=np.searchsorted(x,left,side="right")-1
             check(x[i]<=left<right<=x[i+1])
             pairs.append((i,matrices(B(float(x[i])),B(float(x[i+1])),a,b)))
-        for j,(l,r) in enumerate(zip(t,t[1:])):
-            C,F=matrices(l,r,l,r)
-            d,e=[values(z,i,j,*pair,C,F) for z,(i,pair) in zip(data,pairs)]
+        for low,high in zip(t,t[1:]):
+            l,r=B(float(low)),B(float(high))
+            fields=[]
+            for z,(i,pair),g in zip(data,pairs,angles):
+                j=np.searchsorted(g,low,side="right")-1
+                check(g[j]<=low<high<=g[j+1])
+                C,F=matrices(B(float(g[j])),B(float(g[j+1])),l,r)
+                fields.append(values(z,i,j,*pair,C,F))
+            d,e=fields
             for _,wx in rule:
                 for _,wt in rule:
                     weight=(b-a)*(r-l)*wx*wt/2

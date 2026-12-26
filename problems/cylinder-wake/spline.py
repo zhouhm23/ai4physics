@@ -35,8 +35,7 @@ class Weak:
             raise ValueError("parameters outside supported seed/grid range")
         self.H=H
         self.shape=(N,M,R)
-        g=np.linspace(0,np.pi,M+1)
-        self.tg=g-.68*np.sin(g)
+        self.tg=self.angular_grid(M)
         if nested:
             self.tg[1::2]=(self.tg[:-1:2]+self.tg[2::2])/2
         self.xg=self.radial_grid(N,R,stretch,nested)
@@ -78,6 +77,11 @@ class Weak:
             D=T.T@diags(self.ew)@(XT-T)-X.T@diags(self.ew)@(TT+X)
             self.lin.append((.02*(L.T@diags(self.wt)@l+D)+X.T@diags(self.robin)@X+T.T@diags(self.robin)@T,
                              P.T@diags(self.mass)@p+Q.T@diags(self.mass)@q))
+
+    @staticmethod
+    def angular_grid(M):
+        g=np.linspace(0,np.pi,M+1)
+        return g-.68*np.sin(g)
 
     @staticmethod
     def radial_grid(N,R,stretch,nested=False):
