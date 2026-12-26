@@ -95,6 +95,7 @@ def moment(first):
         drift=F/M-I*W
         slope=(I*G+(W+B(0,".0000005"))*N)/M
         print("mass, drift, slope, feedback",M,drift,slope,delta)
+        check(N<B("3.462"))
         check(abs(M)>1 and norm.sqrt()<B(".000007"))
         check(speed<1 and peak<1)
         check(abs(drift)<B("1e-10") and delta<B("2.72e-7"))
