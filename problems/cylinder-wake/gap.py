@@ -24,7 +24,7 @@ def values(data,i,j,A,D,C,F):
     return zip(*p),zip(*q)
 
 
-def compare(first,second,window):
+def compare(first,second,window,refine=0):
     with np.load(first) as a,np.load(second) as b:
         check(np.array_equal(a["t"],b["t"]))
         X,Y=a["x"],b["x"]
@@ -74,6 +74,19 @@ def compare(first,second,window):
     bound=2*sum(n*n*abs(a) for n,a in enumerate(c))
     lo=min(y.lower() for y in vals)-bound*step**2/8
     hi=min(y.upper() for y in vals)
+    if refine:
+        cells=[(j,vals[j],vals[(j+1)%size]) for j in range(size)]
+        for level in range(refine):
+            keep=[]
+            for j,l,r in cells:
+                if min(l.lower(),r.lower())-bound*step**2/8>hi:
+                    continue
+                mid=energy(B(2*j+1)/2)
+                hi=min(hi,mid.upper())
+                keep.extend([(2*j,l,mid),(2*j+1,mid,r)])
+            cells=keep
+            step/=2
+        lo=min(min(l.lower(),r.lower()) for _,l,r in cells)-bound*step**2/8
     return mean.sqrt(),lo.sqrt(),hi.sqrt()
 
 
