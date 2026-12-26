@@ -28,12 +28,14 @@ def run():
             ("0",".00016",None,None),
             (".000175",".000001",None,None),
             (".0001765","0",None,None),
+            (".01",".000001",".1633",".1640"),
             (".001","0",".1636492",".1637053"),
             (".044","0",".1623863",".1649682")]:
         r=B(radius)
         check(m.real>N*r)
         ybound=B(cost)
         h=(r*(D+C*r+N*abs(s-B(".514")))+A*ybound)/(m.real-N*r)
+        if radius==".01":check(abs(s-B(".514"))+h<B(".002"))
         if lo is None:
             u,v,d,n,c=second
             check(abs(v.real+s*u.imag)-h*abs(u.imag)>E*ybound+r*(d+c*r+n*(abs(s-B(".514"))+h)))
