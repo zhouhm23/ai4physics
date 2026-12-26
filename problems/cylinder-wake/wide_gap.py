@@ -45,7 +45,9 @@ def verify():
     r=B("1.5e-8")
     F=force(B(".007"),B(".012"))
     G=force(B(".044"),B(".049"))
-    print("Uncorrected forces",F,G)
+    H=force(B(".054"),B(".059"))
+    print("Uncorrected forces",F,G,H)
+    check(abs(H+B("1.238263072"))<B("1e-9"))
     check(abs(F+B("1.388205706"))<B("1e-9") and
           abs(G+B("1.269763481"))<B("1e-9"))
     def norm(l):
