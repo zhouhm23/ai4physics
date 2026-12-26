@@ -29,9 +29,10 @@ def profiles(x,t):
 
 class Weak:
     max_radius=36
+    max_order=8
 
     def __init__(self,N,M,R,H,q=4,stretch=0,nested=False):
-        if not (1<=H<=8 and 12<=R<=self.max_radius and N>=12 and M>=8 and q>=4 and 0<=stretch<=20):
+        if not (1<=H<=self.max_order and 12<=R<=self.max_radius and N>=12 and M>=8 and q>=4 and 0<=stretch<=20):
             raise ValueError("parameters outside supported seed/grid range")
         self.H=H
         self.shape=(N,M,R)

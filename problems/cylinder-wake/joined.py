@@ -95,7 +95,7 @@ class Shell:
         out[::2,-1]=a[::2,-1]
         return out
 
-    def matrices(self,a):
+    def matrices(self,a,band=None):
         p,q,l,h,g,_,_=self.values(a)
         blocks=[]
         lu=[]
@@ -105,6 +105,7 @@ class Shell:
             row=[]
             for j in range(n-self.H,self.H+1):
                 k=n-j
+                if band is not None and abs(k)>band:continue
                 def get(v):
                     return v[k] if k>=0 else v[-k].conjugate()
                 u,v,z=self.trial[abs(j)]
@@ -175,16 +176,17 @@ class Joint:
         y[:,self.cut:]+=s.residual(a[:,self.cut:])
         return y
 
-    def jac(self,w,a):
+    def jac(self,w,a,core_band=None,shell_band=None):
         g,s=self.g,self.s
         H=self.H
         M=g.size
         c=self.cut
         s.w=w
-        diag,blocks=s.matrices(a[:,c:])
+        diag,blocks=s.matrices(a[:,c:],shell_band)
+        width=H if core_band is None else min(core_band,H)
         px,pt,lap=g.fields(a[:,:M],True)
         ops=[]
-        for k in range(H+1):
+        for k in range(width+1):
             row=[]
             for j in range(2):
                 P,Q,L=g.test[(j+k)%2]
@@ -212,12 +214,14 @@ class Joint:
         def apply(b,dw):
             y=dw*freq
             for n,row in enumerate(blocks):
-                for j,U in row:
+                for j in range(n-width,min(n+width,H)+1):
                     k=n-j
-                    x=b[j] if j>=0 else b[-j].conj()
+                    if not k:continue
+                    x=b[j,:M] if j>=0 else b[-j,:M].conj()
                     op=ops[abs(k)][j%2]
-                    y[n,:M]+=op@x[:M] if k>0 else (op@x[:M].conj()).conj()
-                    y[n,c:]+=U@x[c:]
+                    y[n,:M]+=op@x if k>0 else (op@x.conj()).conj()
+                for j,U in row:
+                    y[n,c:]+=U@(b[j,c:] if j>=0 else b[-j,c:].conj())
             return b+inv(y)
         return inv,apply
 

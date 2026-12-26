@@ -3,6 +3,8 @@ from joined import Joint, Shell, Large, BSpline, np, sys
 
 
 class Radial(Large):
+    max_order=20
+
     @staticmethod
     def radial_grid(N,R,stretch,nested=False):
         if N!=178:raise ValueError("expected 132+46 layers")
