@@ -141,15 +141,22 @@ def verify_bvp(cells=12,n=12):
     left=[cut(a) for a in total[:-1]]
     right=[a.inv() for a in left]
     bounds=[B(0)]*4
+    local=[[B(0)]*4 for _ in range(2)]
     for i,A in enumerate(left):
         for j,Bj in enumerate(right):
             for sign in ([0,1] if j==i else [int(j<i)]):
                 G=A*(sign*eye(4)-P0)*Bj
                 G=steps[i][1]*mag(G)*steps[j][1]
                 for l in range(4):
+                    if j<n:
+                        for o in range(2):
+                            local[o][l]=max(local[o][l],G[l,o+1].upper())
                     bounds[l]=max(bounds[l],(G[l,1]/2+G[l,2]).upper())
     print("gain",*[float(v) for v in bounds])
     for v,b in zip(bounds,(".071",".62","5.16","10.32")):check(v<B(b))
+    for row,caps in zip(local,((".139","1.03","10.19","20.26"),(".007",".05","1.03","1.22"))):
+        print("first cell",*[float(v) for v in row])
+        for v,b in zip(row,caps):check(v<B(b))
     return c[3,0],bounds
 
 
