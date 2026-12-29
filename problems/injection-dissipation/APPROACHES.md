@@ -11,12 +11,20 @@ $$
 **定理。** 任意水平周期、$R\ge10000$ 均有
 
 $$
- \epsilon\le \frac{1431}{125000}+\frac{5687}{1000}q^2 .
+ \epsilon\le \frac{10329}{1000000}+\frac{1253}{200}q^2 .
 $$
 
-当 $0\le\theta\le2^\circ$ 时，$q=\tan\theta<34921/1000000$，右端小于 $0.01839$。若只用 $q<0.035$，右端小于 $0.01842$。这是与 Lee、Wen、Doering (2019) 式 (9) 相同的耗散量，其速度单位为黏度除以板距，因而原式多出的两个 $R$ 因子由速度平方抵消。文献式 (14) 中的 Doering、Spiegel、Worthing (2000) 严格界在此范围至少为 $1/(2\sqrt2)$。这是计算机辅助证明，没有证明最优性。
+当 $0\le\theta\le2^\circ$ 时，$q=\tan\theta<34921/1000000$，右端小于 $0.01797$。若只用 $q<0.035$，右端小于 $0.01801$。这是与 Lee、Wen、Doering (2019) 式 (9) 相同的耗散量，其速度单位为黏度除以板距，因而原式多出的两个 $R$ 因子由速度平方抵消。文献式 (14) 中的 Doering、Spiegel、Worthing (2000) 严格界在此范围至少为 $1/(2\sqrt2)$。这是计算机辅助证明，没有证明最优性。
 
-新界的 $q^2$ 系数 $5687/1000=5.687$ 大于三次背景层的 $9585997/2307200\approx4.1548$。两式都是 $q^2$ 的一次函数，交点在 $q\approx0.06017$，对应注入角约 $3.44^\circ$。因此新界只在这个交点以内更小。在题目所取的 $0\le\theta\le2^\circ$ 内，新界对每个角都小于三次层的界。对更大的 $q$，三次层的公式更小。三次背景层的证书仍然保留：同一雷诺数范围有
+新界的 $q^2$ 系数 $1253/200=6.265$ 大于上一版双指数 Hilbert–Schmidt 界的 $5687/1000=5.687$。两式都是 $q^2$ 的一次函数，交点在 $q=\sqrt{1119/578000}\approx0.04399984$，对应注入角约 $2.519^\circ$。因此新界只在这个交点以内更小。在题目所取的 $0\le\theta\le2^\circ$ 内，新界对每个角都小于 $0.01839$ 版。在 $q=0.044$ 处，新公式已经略大于上一版。对更大的 $q$，应改用上一版或三次层的公式。
+
+上一版双指数背景层的证书仍然保留：同一雷诺数范围有
+
+$$
+ \epsilon\le \frac{1431}{125000}+\frac{5687}{1000}q^2 ,
+$$
+
+且 $0\le\theta\le2^\circ$ 时右端小于 $0.01839$，按 $q<0.035$ 则小于 $0.01842$。该式的 $q^2$ 系数大于三次背景层的 $9585997/2307200\approx4.1548$，交点在 $q\approx0.06017$，对应约 $3.44^\circ$。因此 $0.01839$ 版只在该交点以内小于三次层的界。三次背景层的证书仍然保留：同一雷诺数范围有
 
 $$
  \epsilon\le \frac{259081}{15244000}+\frac{9585997}{2307200}q^2 ,
@@ -30,7 +38,7 @@ $$
  \epsilon\le \frac{69169}{4058700}+\frac{5741027}{1304000}q^2 ,
 $$
 
-且 $0\le\theta\le2^\circ$ 时右端小于 $0.02244$。下面先给出该二次层的证明，再给出三次层的改进，最后给出双指数背景层与 Hilbert–Schmidt 估计。
+且 $0\le\theta\le2^\circ$ 时右端小于 $0.02244$。下面先给出该二次层的证明，再给出三次层的改进，然后给出双指数背景层与 Hilbert–Schmidt 估计，最后给出体区极小能量、Schatten-4 范数与新的背景剖面。
 
 ## 背景场和能量估计
 
@@ -349,6 +357,125 @@ $$
 $$
 
 在本目录运行 `python -B verify_hs.py`。需要 Python 3 与 `python-flint`，请保留断言。`review/` 中的脚本用有限元广义特征值做数值对照，需要 NumPy 与 SciPy；它们不代替上述证书。原来的 `verify.py` 与 `verify_cubic.py` 仍然保留。
+
+## 体区极小能量与 Schatten-4 估计
+
+这一版保留上一节的单壁块算子，并改三处：两壁合并改用体区上的精确极小能量，算子范数改用 Schatten-4 估计，背景剖面改为
+
+$$
+ p(s)=\frac1Z\Bigl((1+47s)e^{-50s}+\frac9{400}e^{-9s/2}\Bigr),\qquad s\in[0,1],
+$$
+
+其中 $Z$ 使 $\int_0^1 p=1$。取 $d=646$，$\lambda=43/20$。当 $R\ge10000$ 时，$\delta=d/R\le646/10000<1/2$。令 $h(s)=\int_s^1 p$，背景场仍在下壁层取 $\frac12 h(z/\delta)$，在上壁层取 $-\frac12 h((1-z)/\delta)$，体区为零。$h(1)=0$ 使背景场连续。$p(1)>0$，故一阶导数在 $z=\delta$ 与 $z=1-\delta$ 处跳跃。背景场属于 $H^1(0,1)$，在层边界上不是 $C^1$。能量不等式仍只要求 $H^1$。记 $I_1=\frac12\int_0^1 p^2$，$I_0=\frac12\int_0^1 h^2$。交叉项 $\int\phi'\phi=0$。能量配方与前文相同，只要非零波矢满足产生项绝对值至多 $(1-1/\lambda)E_k/R$，就有
+
+$$
+ \epsilon\le\frac{\lambda^2}{4(\lambda-1)}\left(\frac{I_1}{d}+I_0 d\, q^2\right).
+$$
+
+### 体区上的两壁合并
+
+从壁面向内，分部积分给出
+
+$$
+ J_{\mathrm{bot}}(\delta)+J_{\mathrm{top}}(\delta)
+ =E_{[0,\delta]}+E_{[1-\delta,1]}
+ +k\bigl(|b_{\mathrm{bot}}|^2+|b_{\mathrm{top}}|^2\bigr)
+ +k\bigl(Q_{\mathrm{bot}}+Q_{\mathrm{top}}\bigr).
+$$
+
+体区长度 $L=1-2\delta$。令 $y=k(z-1/2)$，$x=kL$，$a_0=x/2$。在体区上，给定边界值时，$\int(|b_y|^2+|b|^2)\,dy$ 的极小值由 $b_{yy}-b=0$ 达到。奇偶分解后，最坏比值是偶模态，等于 $\coth(a_0)$。因此
+
+$$
+ |b(-a_0)|^2+|b(a_0)|^2
+ \le\coth(a_0)\int_{-a_0}^{a_0}(|b_y|^2+|b|^2)\,dy.
+$$
+
+对 $w$，把体区函数分成满足 $(D_y^2-1)^2 w=0$ 的双调和部分和 $H_0^2$ 余项。能量在这两部分之间正交，故体区能量不小于具有相同边界迹的双调和场的能量。再按奇偶分解。偶、奇基底取
+
+$$
+ e_1^{(s)}(y)=e^{-(a_0-y)}+s e^{-(a_0+y)},\qquad
+ e_2^{(s)}(y)=(a_0-y)e^{-(a_0-y)}+s(a_0+y)e^{-(a_0+y)},
+$$
+
+其中 $s=\pm1$。能量和边界项 $Q$ 在这组基底下都是 $2\times2$ 矩阵。记 $e=e^{-x}$，则
+
+$$
+ E_s=\begin{pmatrix}4&-2\\-2&4\end{pmatrix}+\Delta E_s,
+$$
+
+而 $E_0$ 的最小特征值是 $2$。对 $x\ge4$，把 $\Delta E_s$ 与 $Q_s-E_s$ 的每个元素取绝对值上界，得到 Frobenius 上界 $\eta_E(x)$ 与 $\eta_Q(x)$。这些上界里出现的 $e$、$xe$、$e^2$、$xe^2$、$x^2e^2$ 在 $x\ge4$ 时都递减，且 $\eta_E(4)<0.32<2$。于是
+
+$$
+ \frac{v^T Q_s v}{v^T E_s v}\le 1+\frac{\eta_Q(x)}{2-\eta_E(x)}.
+$$
+
+同一范围里，这个 $w$ 的因子大于 $\coth(x/2)$。再与恒成立的 $J_{\mathrm{bot}}+J_{\mathrm{top}}\le2E_k$ 合并，定义
+
+$$
+ W(x)=\begin{cases}
+ 2,&0<x<4,\\
+ \min\bigl(2,\ 1+\eta_Q(x)/(2-\eta_E(x))\bigr),&x\ge4.
+ \end{cases}
+$$
+
+$W$ 单调不增。因为 $x=kL\ge t(1-2\delta_{\max})/\delta_{\max}$，对一切 $R\ge10000$ 都有
+
+$$
+ J_{\mathrm{bot}}(\delta)+J_{\mathrm{top}}(\delta)
+ \le W\Bigl(t\frac{1-2\delta_{\max}}{\delta_{\max}}\Bigr)E_k.
+$$
+
+独立复核时，用 Gauss 求积重算了 $E_s$ 与 $Q_s$，与上述矩阵的最大偏差小于 $10^{-12}$；在抽查的 $x\ge4$ 上，广义特征值不超过 $W(x)$。
+
+### Schatten-4 范数
+
+单壁产生项仍是 $\mathcal M_\alpha$ 的二次型。反酉对合给出非零特征值成对出现，因此
+
+$$
+ 2\|\mathcal M_\alpha\|_{\mathrm{op}}^4\le\operatorname{tr}(\mathcal M_\alpha^4).
+$$
+
+直接展开得到
+
+$$
+ \operatorname{tr}(\mathcal M_\alpha^4)
+ =\cos^4\alpha\,\operatorname{tr}(S_w^4)
+ +\cos^2\alpha\sin^2\alpha\,\operatorname{tr}(S_w^2 T_b^T T_b)
+ +\frac18\sin^4\alpha\,\operatorname{tr}\bigl((T_b^T T_b)^2\bigr).
+$$
+
+$S_w$ 的非零特征值也成对出现，故 $\operatorname{tr}(S_w^4)\le\frac12\|S_w\|_{HS}^4$。交叉项用 Cauchy–Schwarz，并记 $\|T_b\|_{S_4}^4=\operatorname{tr}((T_b^T T_b)^2)$。于是
+
+$$
+ \|\mathcal M_\alpha\|_{\mathrm{op}}^4
+ \le\frac14\cos^4\alpha\,\|S_w\|_{HS}^4
+ +\frac1{2\sqrt2}\cos^2\alpha\sin^2\alpha\,\|S_w\|_{HS}^2\|T_b\|_{S_4}^2
+ +\frac1{16}\sin^4\alpha\,\|T_b\|_{S_4}^4.
+$$
+
+令 $\gamma=4(1-1/\lambda)/d$。若同时有
+
+$$
+ \|T_b\|_{S_4}W<\gamma,\qquad
+ 2\sqrt2\,\|S_w\|_{HS}^2 W^2<\gamma^2,
+$$
+
+则对一切方向角都有 $2\|\mathcal M_\alpha\|_{\mathrm{op}}W<\gamma$。右端在代入上述两个条件后不超过
+
+$$
+ \Bigl(\frac1{32}\cos^4\alpha+\frac18\cos^2\alpha\sin^2\alpha+\frac1{16}\sin^4\alpha\Bigr)\gamma^4
+ \le\frac1{16}\gamma^4.
+$$
+
+随机矩阵上核对了迹公式、特征值配对，以及这两个条件对 $2\|\mathcal M_\alpha\|_{\mathrm{op}}$ 的控制。
+
+### 有理延拓与证书
+
+把 $p$ 延拓到 $[0,\infty)$。$T_b$ 的核非负，故 $\|T_b\|_{S_4}^4$ 延拓后不减，记该上界为 $G(t)$。$\|S_w\|_{HS}^2$ 的被积核含 $J_0J_2-J_1^2\ge0$，延拓后记为 $H(t)$。小 $t$ 与大 $t$ 仍用 Hilbert–Schmidt 上界 $F(t)W^2<\gamma^2$，它同样对一切方向角成立。
+
+`s4/verify_s4.py` 用 128 位球算术核对全波数。$0<t\le1/4$ 时，$F W^2/\gamma^2\le0.697576$。$t\ge80$ 时，该比值不超过 $0.367572$。中间区间 $[1/4,80]$ 验证了 212 个区间：$\max G W^4/\gamma^4\le0.996600$，四次方根不超过 $0.999149$，峰值在 $t\approx10.90$；$\max 2\sqrt2\, H W^2/\gamma^2\le0.949504$。程序同时给出 $I_1$、$I_0$，并核对 $A<10329/1000000$、$B<1253/200$。
+
+在 `problems/injection-dissipation` 运行 `python -B s4/verify_s4.py`。需要 Python 3 与 `python-flint`，请保留断言。`s4/review/` 中的脚本做公式抽查和有限元对照，需要 NumPy 与 SciPy；它们不代替上述证书。有限元加密后的外推比值约 $0.99703$，证明上界约 $0.99915$，余量很薄。原来的 `verify.py`、`verify_cubic.py` 与 `verify_hs.py` 仍然保留。
 
 ## 依据和范围
 
