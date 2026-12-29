@@ -1,7 +1,7 @@
 from wide_data import B, check
 
 
-def bound():
+def bound(sharp=False):
     k=B.pi()/50
     l=B(".06438")
     e=l.exp()
@@ -61,11 +61,15 @@ def bound():
     print("high",float(cost))
     d=B("16.2")*(B(".00001414")+B("2.01e-8")+t*b*r)
     vals=[]
+    cubic=552
+    if sharp:
+        check(B(".22")*191/(2*B(".004").sqrt())<333)
+        cubic=333
     for i in range(1000):
         a=B(i+1)/1000
         y=(1-(B(i)/1000)**2).sqrt()
-        vals.append((d*a+552*E**2*a*2*a*y+cost).upper())
-    show("high",max(vals),B(".000292"))
+        vals.append((d*a+cubic*E**2*a*2*a*y+cost).upper())
+    show("high",max(vals),B(".0002822" if sharp else ".000292"))
     # Difference normalized as in wide_graph, with a new strip radius
     dw=B(10)
     df=B(".12")
