@@ -13,7 +13,7 @@ rt=B(2).sqrt()
 polys={(i,j):polynomial(i,j) for i in range(5) for j in range(6-i)}
 
 
-def cell(x,y):
+def cell(x,y,lam=lam):
     s=1/x.sqrt()
     z=y*s/b
     G=(-z*z).exp()
@@ -42,7 +42,7 @@ def cell(x,y):
     ax,ay,axx,ayy=derivatives(3,-l/b**2,-m/b**2,-n/b**2)
     cx,cy,cxx,cyy=derivatives(5,-(3*J+5*z*j+z*z*l)/4,
         -(8*j+7*z*l+z*z*m)/4,-(15*l+9*z*m+z*z*n)/4)
-    heat=-d*d*H*h(0,1)/x+cx-nu*(axx+cxx+cyy)
+    heat=cx-nu*(axx+cxx+cyy)
     # Remaining stream A D E
     D={}
     E={(0,0):z.erf()}
@@ -70,7 +70,10 @@ def cell(x,y):
     G0=X+nu*(a(4,0)+2*a(2,2)+a(0,4))
     L=U+lam*(P+a(0,1))
     M=V+lam*(Q-a(1,0))
-    curl=-nu*d*rot(2,0)+lam*(heat+G0)+L*(rx+lam*(ax+cx+X))+M*(ry+lam*(ay+cy+Y))
+    curl=(-nu*d*rot(2,0)+lam*(heat+G0)+(1-lam)*d*d*H*h(0,1)/x
+          -nu*d*d*H*(h(2,1)+y*h(1,2)/(2*x))
+          +(-d*x*g+lam*(P+a(0,1)))*rx+(-d*y*g+lam*(Q-a(1,0)))*ry
+          +lam*(L*(ax+cx+X)+M*(ay+cy+Y)))
     xx=d*(h(1,0)-g+4*pi*g*g*x*x)+lam*(-s**4*(2*j+z*l)/(2*b)+a(1,1))
     xy=d*(h(0,1)+4*pi*g*g*x*y)+lam*(s**3*l/b**2+a(0,2))
     yx=d*(-nu*h(1,1)+4*pi*g*g*x*y)+lam*(-s**5*(3*J+5*z*j+z*z*l)/4-a(2,0))
@@ -96,7 +99,7 @@ def test(N):
     print("weighted",load)
     print("maxima",vals)
     print("unweighted",(err*8000).sqrt()/N*32/pi**2)
-    check(load<B("9.1e-6"))
+    check(load<B("7.8e-6"))
     _,xx,xy,yx,u,v=vals
     check(xx<B(".000046") and xy+yx<B(".00675"))
     check(u+v<B(".03"))
