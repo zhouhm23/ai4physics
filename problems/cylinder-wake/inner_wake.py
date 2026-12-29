@@ -54,7 +54,7 @@ def budget():
     f=(B("1.75e-5")**2+B("7.8e-6")**2).sqrt()
     steady=f+(8+C*C/(2*rt*eps))*R**2+B("1e-9")+D*p
     print("steady",steady,p/50)
-    check(steady<p/50)
+    check(steady<B(".00010249") and steady<p/50)
     c=B(".02")-eps-D-C*C*p/(2*rt)-t*B(8).sqrt()*C*C*q
     m=t*B(66).sqrt()*C*4*R
     a=B(".005")-m*m/(4*c)
