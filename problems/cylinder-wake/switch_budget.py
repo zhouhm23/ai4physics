@@ -94,7 +94,7 @@ def bound():
     dq=B(".38")
     L=B("6.37")
     emb=(L/B.pi().sqrt()).sqrt()
-    eps=B("1e-8")
+    eps=B("3e-8")
     show("mean images",B(".000002")*L**2*q+16*E**2/t+eps,q/50)
     show("difference",B(".000002")*L**2*dq+16*E*t+B(".5")*q*emb**2*dq+eps,dq/50)
     show("high joint",max(vals)+B("16.2")*t*emb*q*4*E,E)

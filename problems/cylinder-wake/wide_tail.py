@@ -62,7 +62,7 @@ def test():
     for t,sign in ((B(".8"),-1),(B("1.7"),1)):
         value=a+t*p+t*t*q
         print(value)
-        check(sign*value>B(".00001"))
+        check(sign*value>B(".00011"))
 
 
 if __name__=="__main__":
