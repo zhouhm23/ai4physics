@@ -65,7 +65,7 @@ def bound():
         a=B(i+1)/1000
         y=(1-(B(i)/1000)**2).sqrt()
         vals.append((d*a+552*E**2*a*2*a*y+cost).upper())
-    show("high",max(vals),E)
+    show("high",max(vals),B(".000292"))
     # Difference normalized as in wide_graph, with a new strip radius
     dw=B(10)
     df=B(".12")
