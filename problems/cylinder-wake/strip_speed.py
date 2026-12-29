@@ -2,10 +2,11 @@ from wide_data import acb_mat, data, evaluation, derivative, block, check, B
 from wide_core import controls,bases
 
 
-def bounds():
+def bounds(i0=0):
+    check(i0 in (0,1))
     x,t,_,core,_=data()
-    H=x[1]
-    X=acb_mat(evaluation(x)[0])
+    H=x[i0+1]-x[i0]
+    X=acb_mat(evaluation(x)[i0])
     D=acb_mat(derivative(H))
     tr=B(0)
     U=N=B(0)
@@ -15,10 +16,10 @@ def bounds():
     for j,(a,b,T) in enumerate(zip(t,t[1:],evaluation(t))):
         F=acb_mat(derivative(b-a).transpose())
         T=acb_mat(T.transpose())
-        base=bases(x[0],H,a,b)
+        base=bases(x[i0],x[i0+1],a,b)
         tot=rad=ang=B(0)
         for n,row in enumerate(core):
-            z=block(row,0,j)
+            z=block(row,i0,j)
             tab=controls(z,X,T,D,F)
             if not n:
                 tab=[[v+w for v,w in zip(u,o)] for u,o in zip(tab,base)]
@@ -44,6 +45,11 @@ def bounds():
     print("speed",list(map(float,speed)))
     print("strain",list(map(float,strain)))
     print("rad,ang",*[float(u.sqrt()) for u in [U,N]])
+    if i0:
+        check(U.sqrt()<B(".179") and N.sqrt()<B("2.35"))
+        check(tr.sqrt()<B(".0000083") and strain[0]<B("3.53"))
+        return
+    check(speed[1]<B(".048") and sum(speed[2:])<B(".0042"))
     check(U.sqrt()<B(".061") and N.sqrt()<B("1.36"))
     check(tr.sqrt()<B(".0000051"))
     check(sum(speed[1:])<B(".052") and speed[0]<B(".6"))

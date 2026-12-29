@@ -22,17 +22,17 @@ def convolution(z):
     return acb_poly([u.conjugate() for u in z[:0:-1]]+list(z))
 
 
-def forcing(raw):
+def forcing(raw,i0=0):
     x,t,_,core,_=raw
-    X=list(map(acb_mat,basis(x,0)))
-    r=[(x[1]*u).exp() for u in nodes]
+    X=list(map(acb_mat,basis(x,i0)))
+    r=[(x[i0]+(x[i0+1]-x[i0])*u).exp() for u in nodes]
     fr=[]
     totals=[B(0)]*6
     for j,(a,b) in enumerate(zip(t,t[1:])):
         T=[acb_mat(m.transpose()) for m in basis(t,j)]
         jets=[[] for _ in range(7)]
         for n,row in enumerate(core):
-            u=block(row,0,j)
+            u=block(row,i0,j)
             z=[m*u for m in X]
             p,q=z[1]*T[0],z[0]*T[1]
             pp,qq,pq=z[2]*T[0],z[0]*T[2],z[1]*T[1]
@@ -56,7 +56,7 @@ def forcing(raw):
                 A=Q*D-P*E
                 C=Q*H+P*D
                 for n in range(17):
-                    wt=(1 if not n else 2)*2*x[1]*(b-a)*weights[l]*weights[k]
+                    wt=(1 if not n else 2)*2*(x[i0+1]-x[i0])*(b-a)*weights[l]*weights[k]
                     for i,z in enumerate((p[n],q[n],d[n],e[n],f[n],(d[n]+q[n])*s+p[n]*c)):
                         totals[i]+=wt*abs(z).upper()**2
                     z=I*n*B(".5142080548")
@@ -64,21 +64,24 @@ def forcing(raw):
                     G[n].append(-z*p[n]+(C[32+n]-Z0[n]/50)/R**2)
         fr.append([(acb_mat(16,16,p),acb_mat(16,16,q)) for p,q in zip(F,G)])
     print("norms",*[float(v.sqrt()) for v in totals])
-    for v,c in zip(totals,(".12091",".00494",".1874",".1136","3.082",".161")):
+    caps=((".2914",".024999",".42",".257","2.29",".388") if i0 else
+          (".12091",".00494",".1874",".1136","3.082",".161"))
+    for v,c in zip(totals,caps):
         check(v.sqrt()<B(c))
     return r,fr
 
 
-def certify():
+def certify(i0=0):
+    check(i0 in (0,1))
     raw=data()
     x,t,_,core,_=raw
-    h=x[1]
+    h=x[i0+1]-x[i0]
     check(B(".064")<h<B(".06438"))
-    check(max(abs(z).upper() for u in core for row in u[:4] for z in row)<B(".06"))
+    check(max(abs(z).upper() for u in core for row in u[i0:i0+4] for z in row)<B(".16" if i0 else ".06"))
     dt=[b-a for a,b in zip(t,t[1:])]
     check(min(dt)>B(".01") and max(dt)<B(".132"))
     V,D,S=axes(h)
-    r,fr=forcing(raw)
+    r,fr=forcing(raw,i0)
     radius=acb_mat([[r[i]*int(i==j) for j in range(16)] for i in range(16)])
     M=S*D*radius
     R=M*acb_mat([[1]]*16)
@@ -116,8 +119,8 @@ def certify():
             total+=2*d*h*(sq(F)+sq(H))
         sizes.append(total.sqrt().upper())
         print(n,float(sizes[-1]),flush=True)
-    check(sizes[0]<B(".000113"))
-    check((2*sum(v*v for v in sizes[1:])).sqrt()<B(".000017"))
+    check(sizes[0]<B(".000170" if i0 else ".000113"))
+    check((2*sum(v*v for v in sizes[1:])).sqrt()<B(".000018" if i0 else ".000017"))
     return sizes
 
 
