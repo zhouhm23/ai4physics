@@ -11,18 +11,26 @@ $$
 **定理。** 任意水平周期、$R\ge10000$ 均有
 
 $$
- \epsilon\le \frac{259081}{15244000}+\frac{9585997}{2307200}q^2 .
+ \epsilon\le \frac{1431}{125000}+\frac{5687}{1000}q^2 .
 $$
 
-当 $0\le\theta\le2^\circ$ 时，右端小于 $0.02209$。两个系数都小于下文二次背景层给出的对应系数，因此对每个 $q$ 都不比该式差。这是与 Lee、Wen、Doering (2019) 式 (9) 相同的耗散量，其速度单位为黏度除以板距，因而原式多出的两个 $R$ 因子由速度平方抵消。文献式 (14) 中的 Doering、Spiegel、Worthing (2000) 严格界在此范围至少为 $1/(2\sqrt2)$。这是计算机辅助证明，没有证明最优性。
+当 $0\le\theta\le2^\circ$ 时，$q=\tan\theta<34921/1000000$，右端小于 $0.01839$。若只用 $q<0.035$，右端小于 $0.01842$。这是与 Lee、Wen、Doering (2019) 式 (9) 相同的耗散量，其速度单位为黏度除以板距，因而原式多出的两个 $R$ 因子由速度平方抵消。文献式 (14) 中的 Doering、Spiegel、Worthing (2000) 严格界在此范围至少为 $1/(2\sqrt2)$。这是计算机辅助证明，没有证明最优性。
 
-二次背景层的证书仍然保留：同一范围有
+新界的 $q^2$ 系数 $5687/1000=5.687$ 大于三次背景层的 $9585997/2307200\approx4.1548$。两式都是 $q^2$ 的一次函数，交点在 $q\approx0.06017$，对应注入角约 $3.44^\circ$。因此新界只在这个交点以内更小。在题目所取的 $0\le\theta\le2^\circ$ 内，新界对每个角都小于三次层的界。对更大的 $q$，三次层的公式更小。三次背景层的证书仍然保留：同一雷诺数范围有
+
+$$
+ \epsilon\le \frac{259081}{15244000}+\frac{9585997}{2307200}q^2 ,
+$$
+
+且 $0\le\theta\le2^\circ$ 时右端小于 $0.02209$。该式的两个系数都小于二次背景层的对应系数，因此对每个 $q$ 都不比二次层的界差。
+
+二次背景层的证书也仍然保留：同一范围有
 
 $$
  \epsilon\le \frac{69169}{4058700}+\frac{5741027}{1304000}q^2 ,
 $$
 
-且 $0\le\theta\le2^\circ$ 时右端小于 $0.02244$。下面先给出该二次层的证明，再给出三次层的改进。
+且 $0\le\theta\le2^\circ$ 时右端小于 $0.02244$。下面先给出该二次层的证明，再给出三次层的改进，最后给出双指数背景层与 Hilbert–Schmidt 估计。
 
 ## 背景场和能量估计
 
@@ -173,6 +181,174 @@ $$
 代入 $d$ 与 $\lambda$ 即得定理中的两个系数。与上文相同，$0\le\theta\le2^\circ$ 时 $q<0.035$，右端小于 $0.02209$。
 
 在本目录运行 `python -B verify_cubic.py`。需要 Python 3 与 `python-flint`，请保留断言。原来的 `verify.py` 仍只依赖标准库，并继续核验 $0.02244$ 的结论。本次复算环境为 Python 3.12.3 与 python-flint 0.9.0。
+
+## 双指数背景层与 Hilbert–Schmidt 估计
+
+取
+
+$$
+ \kappa_1=\frac72,\quad \kappa_2=40,\quad c_1=\frac3{50},\quad c_2=\frac{47}{50},\quad d=797,\quad \lambda=\frac{223}{100}.
+$$
+
+令 $\delta=d/R$。当 $R\ge10000$ 时，$\delta\le797/10000<1/2$。在 $[0,1]$ 上定义
+
+$$
+ h(s)=c_1\frac{e^{-\kappa_1 s}-e^{-\kappa_1}}{1-e^{-\kappa_1}}+c_2\frac{e^{-\kappa_2 s}-e^{-\kappa_2}}{1-e^{-\kappa_2}}.
+$$
+
+则 $h(0)=1$，$h(1)=0$，且 $p(s)=-h'(s)>0$，$\int_0^1 p=1$。背景场取
+
+$$
+ \phi(z)=\begin{cases}
+ \tfrac12 h(z/\delta),&0\le z\le\delta,\\
+ 0,&\delta<z<1-\delta,\\
+ -\tfrac12 h((1-z)/\delta),&1-\delta\le z\le1.
+ \end{cases}
+$$
+
+壁面条件 $\phi(0)=1/2$、$\phi(1)=-1/2$ 成立。$h(1)=0$ 使 $\phi$ 连续。但 $p(1)>0$，故 $\phi'$ 在 $z=\delta$ 与 $z=1-\delta$ 处跳跃。背景场属于 $H^1(0,1)$，并且分片光滑，它在层边界上不是 $C^1$。扰动能量不等式只要求 $\phi\in H^1$：分部积分 $\int\phi' m=-\int\phi m'$ 用到 $m(0)=m(1)=0$ 与 $\phi$ 连续，不需要 $\phi''$。非线性项 $\int\phi' v_1 v_3$ 在 $\phi'\in L^\infty$ 时对 $H^1$ 扰动有意义。
+
+直接积分得
+
+$$
+ \int_0^1|\phi'|^2\,dz=\frac{I_1}{\delta},\qquad
+ \int_0^1\phi^2\,dz=I_0\delta,\qquad
+ \int_0^1\phi'\phi\,dz=0,
+$$
+
+其中 $I_1=\frac12\int_0^1 p(s)^2\,ds$，$I_0=\frac12\int_0^1 h(s)^2\,ds$。交叉项为零，因为 $\phi(0)^2=\phi(1)^2$。
+
+沿用前文的能量配方。只要非零水平波数满足
+
+$$
+ |\langle\phi' v_1 v_3\rangle|\le\frac{1-1/\lambda}{R}E_*,
+$$
+
+就有
+
+$$
+ \epsilon\le\frac{\lambda^2}{4(\lambda-1)}\left(\frac{I_1}{d}+I_0 d\, q^2\right).
+$$
+
+### 单壁算子
+
+固定水平波矢，模长 $k>0$，方向角为 $\alpha$。从任一壁向内量距离 $r$。沿用前文的 $F$、$B$、$J(\delta)$，以及因果核。流向振幅是 $b$ 与 $w'/k$ 按方向余弦的线性组合。作 $r=\delta s$、$t=k\delta$、$f(v)=\sqrt{\delta}\,F(\delta v)$、$g(u)=\sqrt{\delta}\,B(\delta u)$，则 $\|f\|^2+\|g\|^2=J(\delta)$。定义
+
+$$
+ (K_b g)(s)=\int_0^s e^{-t(s-u)}g(u)\,du,
+$$
+
+$$
+ (K_w f)(s)=\int_0^s t(s-v)e^{-t(s-v)}f(v)\,dv,
+$$
+
+$$
+ (K_{w'} f)(s)=\int_0^s\bigl(1-t(s-v)\bigr)e^{-t(s-v)}f(v)\,dv.
+$$
+
+于是 $b=\sqrt{\delta}\,K_b g$，$w=\sqrt{\delta}\,K_w f$，$w'/k=\sqrt{\delta}\,K_{w'} f$。在壁层内 $-\phi'=p(s)/(2\delta)$。记 $P$ 为乘以 $p$ 的算子，并令
+
+$$
+ T_b=K_b^* P K_w,\qquad T_w=K_{w'}^* P K_w,\qquad S_w=\pm\frac i2(T_w-T_w^*).
+$$
+
+$T_b$ 与 $T_w$ 的核为实，故 $S_w$ 自伴。流向振幅中 $\pm i\,w'/k$ 的符号随壁面取向改变，$S_w$ 的符号与它一起选取，使单壁产生项等于
+
+$$
+ \int_0^\delta(-\phi')\operatorname{Re}(U\overline w)\,dr
+ =\frac\delta2\Bigl(\sin\alpha\,\operatorname{Re}\langle g,T_b f\rangle+\cos\alpha\,\langle f,S_w f\rangle\Bigr).
+$$
+
+右端是 $L^2(0,1)\oplus L^2(0,1)$ 上自伴算子
+
+$$
+ \mathcal M_\alpha=\begin{pmatrix}\cos\alpha\, S_w&\frac12\sin\alpha\, T_b^{T}\\ \frac12\sin\alpha\, T_b&0\end{pmatrix}
+$$
+
+的二次型。因此该积分的绝对值至多 $(\delta/2)\|\mathcal M_\alpha\|_{\mathrm{op}}J(\delta)$。
+
+### 两条引理
+
+定义反酉对合 $J(f,g)=(\overline f,-\overline g)$。由核的实性与纯虚性，
+
+$$
+ J\mathcal M_\alpha J=-\mathcal M_\alpha.
+$$
+
+若 $\mathcal M_\alpha x=\mu x$ 且 $\mu\neq0$，则 $\mathcal M_\alpha(Jx)=-\mu(Jx)$。非零特征值成对出现，故
+
+$$
+ 2\|\mathcal M_\alpha\|_{\mathrm{op}}^2\le\|\mathcal M_\alpha\|_{HS}^2=\cos^2\alpha\,\|S_w\|_{HS}^2+\frac12\sin^2\alpha\,\|T_b\|_{HS}^2.
+$$
+
+第二条引理对任意非负权重成立。记 $\Delta=s_2-s_1\ge0$，以及
+
+$$
+ J_m(s)=\int_0^s(th)^m e^{-2th}\,dh.
+$$
+
+对 $s_1\le s_2$，因果核的 Gram 核为
+
+$$
+ (K_b K_b^*)(s_1,s_2)=e^{-t\Delta}J_0,
+$$
+
+$$
+ (K_w K_w^*)(s_1,s_2)=e^{-t\Delta}(J_2+t\Delta J_1),
+$$
+
+$$
+ (K_{w'}K_{w'}^*)(s_1,s_2)=e^{-t\Delta}\bigl[(J_0-2J_1+J_2)-t\Delta(J_0-J_1)\bigr],
+$$
+
+$$
+ (K_w K_{w'}^*)(s_1,s_2)=e^{-t\Delta}\bigl[(J_1-J_2)-t\Delta J_1\bigr],
+$$
+
+$$
+ (K_w K_{w'}^*)(s_2,s_1)=e^{-t\Delta}\bigl[(J_1-J_2)+t\Delta(J_0-J_1)\bigr].
+$$
+
+代入 Hilbert–Schmidt 积分后，$t\Delta$ 的一次项与二次项相消，得到
+
+$$
+ \|T_b\|_{HS}^2-2\|S_w\|_{HS}^2
+ =2\iint_{0\le s_1\le s_2\le1}p(s_1)p(s_2)e^{-2t\Delta}\bigl(J_1^2+t\Delta\, J_0 J_1\bigr)\,ds_1\,ds_2\ge0.
+$$
+
+两式合起来，对一切方向角都有 $\|\mathcal M_\alpha\|_{\mathrm{op}}\le\frac12\|T_b\|_{HS}$，从而单壁贡献的绝对值至多 $(\delta/4)\|T_b\|_{HS}J(\delta)$。
+
+### 有理上界与两壁合并
+
+$\|T_b\|_{HS}^2$ 的被积函数非负。把 $p$ 延拓到 $[0,\infty)$，并把积分域扩到 $0\le s_1\le s_2<\infty$，得到上界 $F(t)$。对指数权逐项积分，
+
+$$
+ F(t)=t^2\sum_{i,j=1}^2 w_i w_j\kappa_i\kappa_j\left[
+ \frac{8(2A_{ij}^2+11A_{ij}t+16t^2)}{A_{ij}(A_{ij}+2t)^3(A_{ij}+4t)^3(B_j+2t)}
+ +\frac{2(3A_{ij}+8t)}{A_{ij}(A_{ij}+2t)^2(A_{ij}+4t)^2(B_j+2t)^2}
+ \right],
+$$
+
+其中 $w_i=c_i/(1-e^{-\kappa_i})$，$A_{ij}=\kappa_i+\kappa_j$，$B_j=\kappa_j$。各项在 $t>0$ 时为正。
+
+两壁贡献之和至多 $(\delta/4)\|T_b\|_{HS}\bigl(J_{\mathrm{bot}}(\delta)+J_{\mathrm{top}}(\delta)\bigr)$。前文的两种合并给出
+
+$$
+ J_{\mathrm{bot}}(\delta)+J_{\mathrm{top}}(\delta)\le W(t)E_k,
+ \qquad
+ W(t)=\min\left(2,\ 1+\frac{4\delta_{\max}}{t(1-2\delta_{\max})}\right),
+$$
+
+其中 $\delta_{\max}=797/10000$。$W$ 随 $t$ 不增。令 $\gamma=4(1-1/\lambda)/d=492/177731$。若对一切 $t>0$ 有 $F(t)W(t)^2<\gamma^2$，则每个波矢的产生项绝对值至多 $(1-1/\lambda)E_k/R$。Parseval 求和得到所需的非线性估计。
+
+`verify_hs.py` 用 128 位球算术核对这一不等式。$0<t\le1/10$ 时，把 $F$ 的分子放到 $t=1/10$、分母放到 $t=0$，并使用 $W\le2$。$t\ge100$ 时，用 $(A+2t)^3(A+4t)^3(B+2t)\ge1024 t^7$ 与 $(A+2t)^2(A+4t)^2(B+2t)^2\ge256 t^6$，并使用 $W(100)$。中间区间 $[1/10,100]$ 由 2790 个首尾相接的有理区间覆盖；区间包络碰到 $\gamma^2$ 时二分。每个区间上用该区间左端点的 $W$，因为 $W$ 不增。程序同时给出 $I_1$、$I_0$，并核对
+
+$$
+ \frac{\lambda^2 I_1}{4(\lambda-1)d}<\frac{1431}{125000},\qquad
+ \frac{\lambda^2 I_0 d}{4(\lambda-1)}<\frac{5687}{1000}.
+$$
+
+在本目录运行 `python -B verify_hs.py`。需要 Python 3 与 `python-flint`，请保留断言。`review/` 中的脚本用有限元广义特征值做数值对照，需要 NumPy 与 SciPy；它们不代替上述证书。原来的 `verify.py` 与 `verify_cubic.py` 仍然保留。
 
 ## 依据和范围
 
