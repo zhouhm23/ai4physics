@@ -13,11 +13,11 @@
 | 5 | [滑移壁 Kolmogorov 流](problems/background-dissipation/APPROACHES.md) | $Re\ge10^6$ 时有 $\beta<\pi^2/\sqrt{216}-0.14/Re$。改进针对有限雷诺数，极限上界不变。 |
 | 6 | [孤立水波高度](problems/solitary-height/APPROACHES.md) | 标准波族中每个波满足 $H/h<0.894$。对波峰停滞的极限波有 $0.66273<H/h<0.88019912$，最大高度是否由停滞波取得仍未确定。 |
 | 7 | [圆管 Poiseuille 流](problems/pipe-stability/APPROACHES.md) | 给出非轴对称正规模的显式稳定区。全体扰动的能量商满足 $81.5\le R_E<81.52$，其中轴对称扰动至少为 150，见[能量阈值](problems/pipe-stability/energy.md)、[轴对称阈值](problems/pipe-stability/axisym.md)与[上界](problems/pipe-stability/upper.md)。 |
-| 8 | [定常体力驱动湍流](problems/turbulent-dissipation/APPROACHES.md) | 对三维周期盒内的 ABC 体力，取 $L=1/k_f$ 时，$\beta<0.31193+1.002/Re$。该长度为角波数的倒数。 |
+| 8 | [定常体力驱动湍流](problems/turbulent-dissipation/APPROACHES.md) | 对三维周期盒内的 ABC 体力，取 $L=1/k_f$ 时，$\beta<0.30970+1.008/Re$。该界在 $R>2.691$ 时小于 $0.31193+1.002/Re$。另有 [进一步改进](problems/turbulent-dissipation/improved.md) $\beta<0.30705+1.017/Re$，在 $R\ge3.4$ 时小于前一界，在 $R\ge3.1$ 时小于 $0.31193+1.002/Re$。该长度为角波数的倒数。 |
 
 ## 复算
 
-测试环境为 Python 3.11.5 和 python-flint 0.9.0。第 1、2 题需要 python-flint。第 4 题的 `verify.py` 只用标准库；`verify_cubic.py`、`verify_hs.py` 与 `s4/verify_s4.py` 需要 python-flint。第 3 题的必要条件为解析证明。可用 `python -I -B problems/cylinder-wake/hopf_cutoff.py --test` 单独检查谐波截断脚本的算术示例，用 `python -I -B problems/cylinder-wake/periodic.py` 检查尾项估计的常数。第 5 至 8 题的脚本只用 Python 标准库。
+测试环境为 Python 3.11.5 和 python-flint 0.9.0。第 1、2 题需要 python-flint。第 4 题的 `verify.py` 只用标准库；`verify_cubic.py`、`verify_hs.py` 与 `s4/verify_s4.py` 需要 python-flint。第 3 题的必要条件为解析证明。可用 `python -I -B problems/cylinder-wake/hopf_cutoff.py --test` 单独检查谐波截断脚本的算术示例，用 `python -I -B problems/cylinder-wake/periodic.py` 检查尾项估计的常数。第 5 至 7 题以及第 8 题的 `verify.py` 只用 Python 标准库。第 8 题的 `improved.py` 需要 python-flint。
 
 在仓库根目录运行以下 PowerShell 命令。第 2 题读取第 1 题的数字文件，需保持两个目录的相对位置。请保留 Python 的断言检查。
 
@@ -32,7 +32,7 @@ $checks = [ordered]@{
     'background-dissipation' = @('verify.py')
     'solitary-height'        = @('verify.py')
     'pipe-stability'         = @('verify.py')
-    'turbulent-dissipation'  = @('verify.py')
+    'turbulent-dissipation'  = @('verify.py', 'improved.py')
 }
 foreach ($topic in $checks.Keys) {
     Push-Location -LiteralPath "problems/$topic" -ErrorAction Stop
