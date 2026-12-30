@@ -21,6 +21,12 @@ $$
 
 这些都是输入功率 $Fa$ 的上界。前两项取较小值时无需增加黏性项。第三项与第二项比较，极限系数由 $2\sqrt2/9\approx0.314270$ 进一步降低，黏性项略大。这里的 $L$ 为指定的外部尺度，不等同于速度场的积分尺度。
 
+同一测试场下还有两个用更小形状量写出的界，推导见 [general.md](general.md)。记 $G_S=\|\mathrm{sym}(\nabla\phi)\|_{\infty,F}$，$N_\phi=\|\mathbb P(\phi\cdot\nabla)\phi\|_2$。梯度体力满足 $\beta\le(2\sqrt2/9)G_S+D/R$。一般体力满足
+$$
+\beta\le\frac{2\sqrt3}9 N_\phi+\frac{2\sqrt2}9 G_S+\frac D R,
+$$
+并且可把右端第一、二项换成对应标量函数的最大值。二者都与前两项取较小值。只依赖 $G$ 的系数 $\sqrt6-2$ 与 $2\sqrt2/9$ 在本文中没有改小。
+
 ## 任意体力的投影估计
 
 对任意定常无散测试场 $\psi$ 满足 $\langle\phi\cdot\psi\rangle=1$，由平均动量方程得
@@ -122,7 +128,7 @@ $$
 b\frac{2\sqrt2}{9} + T\frac{\sqrt{2/3}}{3}+\frac{T^2}{8Ma_0}<0.31193.
 $$
 
-这完成证明。运行 python -I -B verify.py 可复核代数估计中的有理数比较。程序不承担函数空间推导的验证。
+这完成证明。运行 python -I -B verify.py 可复核代数估计中的有理数比较。程序不承担函数空间推导的验证。应变范数与投影非线性界见 [general.md](general.md)，由 `python -B general.py` 复核其中的初等常数与标量最大值。
 
 ## 文献基准与边界
 
